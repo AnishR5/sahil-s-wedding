@@ -88,11 +88,11 @@ export const ART = {
     },
   },
   "08-varmala": {
-    src: "/illustrations/08-varmala.webp",
-    ambient: "/illustrations/08-varmala-ambient.webp",
+    src: "/illustrations/08-varmala-open.webp",
+    ambient: "/illustrations/08-varmala-open-ambient.webp",
     width: 736,
     height: 1294,
-    alt: "A cream-draped golden mandap in a garden under a soft pastel sky; a bride in a pink lehenga and a groom in a gold sherwani bow their heads together beneath it. Jasmine strings with brass bells and fairy lights hang from roses and foliage above.",
+    alt: "A bride in a pink lehenga and a groom in a gold sherwani bow their heads together in a soft-focus garden under a pastel sky. Jasmine strings with brass bells and fairy lights hang from roses and foliage above.",
     needsClearance: true,
     layers: {
       jasmineLeft: { src: "/illustrations/layers/08-jasmine-left.webp", left: 9.51, top: 11.59, width: 8.42, height: 20.87 },

@@ -43,7 +43,7 @@ const SectionMenu = forwardRef<HTMLDialogElement, Props>(function SectionMenu({ 
       <div className="flex min-h-full flex-col px-7 pt-5 pb-8">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Seal className="h-12 w-auto" shimmer={false} />
+            <Seal className="size-14" />
             <p id="menu-title" className="font-display text-[1.35rem] font-semibold text-maroon">
               {COUPLE.displayNames}
             </p>

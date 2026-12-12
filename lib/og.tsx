@@ -1,5 +1,5 @@
 import { Children, Fragment, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
-import { SealArt } from "@/components/decorations/Seal";
+import { SEAL_LETTER_POS, SealArt } from "@/components/decorations/Seal";
 
 /**
  * Helpers for the build-time share image and icons (app/opengraph-image.tsx,
@@ -35,10 +35,10 @@ export function nonNull<T>(xs: (T | null)[]): T[] {
 /**
  * The seal for the share image, without its live letters: the image renderer has no
  * fonts inside SVG, so the initials are drawn on top as real text instead.
- * (viewBox 220×300; letter centres at x 74 / 148, baseline y 181, size 104.)
+ * (viewBox 240×240; letter positions in SEAL_LETTERS.)
  */
 export function OgSeal({ width, height }: { width: number; height: number }) {
-  return flatten(<SealArt uid="og" shimmer={false} letters={false} width={width} height={height} />);
+  return flatten(<SealArt uid="og" letters={false} width={width} height={height} />);
 }
 
 /**
@@ -55,4 +55,4 @@ function flatten(node: ReactNode): ReactNode {
   return cloneElement(el, undefined, ...Children.toArray(el.props.children).map(flatten));
 }
 
-export const SEAL_LETTERS = { viewW: 220, viewH: 300, xV: 74, xS: 148, baseline: 181, size: 104 };
+export const SEAL_LETTERS = { viewW: 240, viewH: 240, xV: SEAL_LETTER_POS.xL, xS: SEAL_LETTER_POS.xR, baseline: SEAL_LETTER_POS.baseline, size: SEAL_LETTER_POS.size };

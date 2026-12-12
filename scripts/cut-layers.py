@@ -83,7 +83,7 @@ cut(M, "07-lotus-center", (384, 236, 530, 598), not_sage, grow=5, string_x=456 -
 cut(M, "07-lotus-right", (536, 338, 650, 596), not_sage, grow=5, string_x=593 - 536)
 
 # ---------- Varmala: the two free-hanging jasmine strings with their brass bells ----------
-V = "public/illustrations/08-varmala.webp"
+V = "public/illustrations/08-varmala-open.webp"
 def jasmine(w, bell_top, bottom):
     m = w // 2
     return [(10, 0), (w - 10, 0), (w - 10, bell_top - 4), (w - 4, bell_top), (w - 2, bottom),

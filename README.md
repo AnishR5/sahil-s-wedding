@@ -1,4 +1,4 @@
-# Sahil & Vedika: wedding invitation
+# Vedika & Sahil: wedding invitation
 
 A one-page, mobile-first wedding invitation: a sealed envelope opens into the
 invitation card, then one illustrated page per event, then the venue.
@@ -36,13 +36,14 @@ Placeholders still open (each marked `TODO`):
   Link previews (WhatsApp, iMessage) use it to find the share image; change it if the
   site moves to its own domain.
 
-Names are shown groom first ("Sahil & Vedika"); the order comes from `PARTNERS` and
+Names are shown bride first ("Vedika & Sahil"); the order comes from `PARTNERS` and
 `COUPLE.displayNames` in `lib/config.ts`.
 
-The Phere page follows the design of the inspiration project's Phere page (ported
-from its code, at the couple's request), including its short lines of wording, which
-are not facts about the wedding and are easy to change or remove: "The sacred union"
-and "Seven steps, seven vows —" (`components/invitation/PhereSection.tsx`).
+The Phere page is an original SVG scene (`components/decorations/PhereScene.tsx`): a
+domed mandap on gold pillars, the havan kund with a live fire, and the couple walking
+around it, tied by the gathbandhan. Its two short lines of wording, "The sacred union"
+and "Seven steps, seven vows —", came from the inspiration project and are easy to
+change or remove (`components/invitation/PhereSection.tsx`).
 "Muhurat" labels the Varmala time (`timeLabel` in `lib/events.ts`).
 
 ## Artwork and clearance ⚠️
@@ -52,14 +53,14 @@ confirm you have the right to use each one, or replace it** (swap the path in `l
 
 | File | Source | Status |
 |---|---|---|
-| `01-seal-crest` | Reference crest (shows "HM") | **Not rendered.** The seal is an SVG recreation with live "V S" initials (`components/decorations/Seal.tsx`). |
+| `01-seal-crest` | Reference crest (shows "HM") | **Not rendered.** The seal is an original SVG lotus rosette with live "V S" initials (`components/decorations/Seal.tsx`), chosen by the client. |
 | `02-card-reference` | Invitation template sample (sample names baked in) | **Not rendered.** The card is rebuilt in SVG/CSS. |
 | `03-engagement` | Third-party illustration | Rendered. Needs clearance. |
 | `04-haldi` | Third-party illustration (right edge cropped in the original) | Rendered. Needs clearance. |
 | `05-sangeet` | Third-party illustration | Rendered. Needs clearance. |
 | `06-varmala` | Template sample (sample text baked in; only 281px wide) | **Not rendered.** Replaced by `08-varmala`. |
 | `07-mayra` | Third-party illustration (screenshot magnifier painted out) | Rendered. Needs clearance. |
-| `08-varmala` | Third-party illustration supplied by the couple (screenshot magnifier painted out; 736px wide, so slightly soft on large screens). **The artist's signature is visible across the bottom of the lehenga and has deliberately been left in.** | Rendered. Needs clearance, ideally a full-resolution file from the artist. |
+| `08-varmala` | Third-party illustration supplied by the couple (screenshot magnifier painted out; mandap removed at the client's request and the couple re-set in a repainted garden, `scripts/varmala-no-mandap.py`; 736px wide, so slightly soft on large screens). **The artist's signature is visible across the bottom of the lehenga and has deliberately been left in.** | Rendered. Needs clearance, ideally a full-resolution file from the artist. |
 
 ### Image pipeline
 

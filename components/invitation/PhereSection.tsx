@@ -1,7 +1,8 @@
 "use client";
 
 import { motion, useTransform, type MotionValue } from "motion/react";
-import Mandap, { Diya } from "@/components/decorations/Mandap";
+import { Diya } from "@/components/decorations/Mandap";
+import PhereScene from "@/components/decorations/PhereScene";
 import { getEvent } from "@/lib/events";
 import { EASE } from "@/lib/motion";
 import { useSectionProgress } from "@/lib/useSectionProgress";
@@ -9,10 +10,9 @@ import EventDetails from "./EventDetails";
 import { LotusDivider } from "./Reveal";
 
 /**
- * Phere: the most sacred page, kept calm. Design taken from the inspiration site's
- * Phere section, at the couple's request. On a deep, warm ground the mandap assembles
- * as the guest scrolls and the sacred fire is kindled; beneath it seven diyas light
- * one by one, for the seven vows.
+ * Phere: the most sacred page. On a deep, warm night ground a shamiana assembles as
+ * the guest scrolls and the sacred fire is kindled; the couple, tied together, walk
+ * around the fire. Beneath, seven diyas light one by one, for the seven vows.
  */
 
 const event = getEvent("phere");
@@ -77,8 +77,8 @@ export default function PhereSection() {
         </div>
       </motion.div>
 
-      <div ref={mandap.ref} className="relative mx-auto mt-10 w-full max-w-[26rem] md:max-w-[32rem]">
-        <Mandap progress={mandap.progress} className="w-full" />
+      <div ref={mandap.ref} className="relative mx-auto mt-8 w-full max-w-[28rem] md:max-w-[34rem]">
+        <PhereScene progress={mandap.progress} className="w-full" />
       </div>
 
       <div

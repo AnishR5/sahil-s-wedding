@@ -1,4 +1,4 @@
-# Design system: Sahil & Vedika invitation
+# Design system: Vedika & Sahil invitation
 
 One printed invitation suite, seven pieces of art from different sources. What holds
 them together is everything that is *not* the art: paper, type, the arch, spacing and
@@ -21,7 +21,7 @@ Section accents are sampled from the art and live next to each event in `lib/eve
 and small details, never the main text, so text contrast stays the same everywhere.
 
 Sampled from the art: Engagement arch cream `#F0E0C8`, horizon glow `#F7D1AE`,
-lehenga rose `#9B4A49`; seal pomegranate `#B55750`; card frame sage `#9A9B74`.
+lehenga rose `#9B4A49`; seal lotus maroon `#6E1423` and pink `#B8455F`; card frame sage `#9A9B74`.
 
 ## Type (3 families, `next/font/google`)
 

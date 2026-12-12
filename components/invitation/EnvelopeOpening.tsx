@@ -26,7 +26,7 @@ export type EnvelopeHandle = {
  * The envelope artwork and its opening choreography (transform + opacity only).
  * Layers, back to front: back wall + liner, the card, the front pocket, the flap, the seal.
  */
-const EnvelopeOpening = forwardRef<EnvelopeHandle, { className?: string }>(function EnvelopeOpening({ className = "" }, ref) {
+const EnvelopeOpening = forwardRef<EnvelopeHandle, { className?: string; seal?: React.ReactNode }>(function EnvelopeOpening({ className = "", seal }, ref) {
   const [scope, animate] = useAnimate<HTMLDivElement>();
 
   // keep the miniature card face scaled to the card slot
@@ -122,13 +122,13 @@ const EnvelopeOpening = forwardRef<EnvelopeHandle, { className?: string }>(funct
       </div>
 
       {/* wax seal over the flap point, in two halves so it can break */}
-      <div className="absolute left-1/2 top-[58%] z-[5] w-[46%] -translate-x-1/2 -translate-y-[60%]">
+      <div className="absolute left-1/2 top-[58%] z-[5] w-[64%] -translate-x-1/2 -translate-y-[58%]">
         <div className="float-y drop-shadow-[0_6px_8px_rgba(74,46,42,0.35)]">
           <div data-seal-l data-env-part style={{ clipPath: "inset(0 50% 0 0)" }}>
-            <Seal className="h-auto w-full" />
+            {seal ?? <Seal className="h-auto w-full" />}
           </div>
           <div data-seal-r data-env-part className="absolute inset-0" style={{ clipPath: "inset(0 0 0 50%)" }}>
-            <Seal className="h-auto w-full" />
+            {seal ?? <Seal className="h-auto w-full" />}
           </div>
         </div>
       </div>

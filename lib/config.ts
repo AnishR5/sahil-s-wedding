@@ -6,12 +6,12 @@
 export const COUPLE = {
   bride: { first: "Vedika", full: "Vedika Khade", initial: "V" },
   groom: { first: "Sahil", full: "Sahil Kothari", initial: "S" },
-  /** groom first, everywhere (the couple's choice) */
-  displayNames: "Sahil & Vedika",
+  /** bride first, everywhere (the couple's choice) */
+  displayNames: "Vedika & Sahil",
 } as const;
 
-/** The two partners in display order (groom first): names, card and monogram follow this. */
-export const PARTNERS = [COUPLE.groom, COUPLE.bride] as const;
+/** The two partners in display order (bride first): names, card and monogram follow this. */
+export const PARTNERS = [COUPLE.bride, COUPLE.groom] as const;
 
 /**
  * TODO: the year has not been confirmed. Leave null until it is.
@@ -52,9 +52,9 @@ export const VENUE = {
 export const SITE = {
   /** the live address; link previews use it to find the share image */
   url: "https://sahil-vedika-invitation.vercel.app" as string | null,
-  title: "Sahil & Vedika: Wedding Invitation",
+  title: "Vedika & Sahil: Wedding Invitation",
   description:
-    "You are warmly invited to the wedding celebrations of Sahil & Vedika on 26 & 27 January at Osara Agri Tourism, Narayangaon, Pune.",
+    "You are warmly invited to the wedding celebrations of Vedika & Sahil on 26 & 27 January at Osara Agri Tourism, Narayangaon, Pune.",
   themeColor: "#F3E7D2",
 } as const;
 

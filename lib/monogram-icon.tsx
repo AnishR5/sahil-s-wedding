@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { PARTNERS } from "@/lib/config";
 import { loadGoogleFont, nonNull } from "@/lib/og";
 
-/** The S V monogram (groom first) on maroon with a gold ring: favicon and home-screen icon. */
+/** The V S monogram (bride first) on maroon with a gold ring: favicon and home-screen icon. */
 export async function monogramIcon(px: number, rounded: boolean) {
   const text = `${PARTNERS[0].initial}${PARTNERS[1].initial}`;
   const fonts = nonNull([await loadGoogleFont({ family: "Cormorant Garamond", weight: 600, name: "Cormorant" }, text)]);

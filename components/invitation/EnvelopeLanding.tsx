@@ -7,7 +7,7 @@ import { COUPLE } from "@/lib/config";
 import { EASE } from "@/lib/motion";
 
 /**
- * Step 1: the closed envelope with the S & V seal. Tapping it (or the button)
+ * Step 1: the closed envelope with the V & S seal. Tapping it (or the button)
  * plays the opening and hands over to the invitation card underneath.
  */
 export default function EnvelopeLanding({ onOpening, onOpened }: { onOpening: () => void; onOpened: () => void }) {

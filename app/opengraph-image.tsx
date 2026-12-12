@@ -44,11 +44,7 @@ export default async function Image() {
     fontFamily: "Cormorant",
     fontSize: letter,
     lineHeight: 1,
-    color: GOLD,
-    backgroundImage: "linear-gradient(180deg, #E9C878 0%, #C2953F 45%, #8C6424 100%)",
-    backgroundClip: "text",
-    WebkitBackgroundClip: "text",
-    WebkitTextFillColor: "transparent",
+    color: "#6E1423",
   });
 
   return new ImageResponse(
