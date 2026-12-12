@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #fbf5e9;
+  --color-parchment: #f3e7d2;
+  --color-gold: #b8893b;
+  --color-gold-soft: #d9b46a;
+  --color-gold-deep: #8c6424;
+  --color-ink: #4a2e2a;
+  --color-ink-soft: #6b4a42;
+  --color-maroon: #7a2e3a;
+  --color-ivory: #fff8ec;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-script: var(--font-pinyon), "Pinyon Script", cursive;
+  --font-sans: var(--font-jost), "Jost", system-ui, sans-serif;
+  --font-caps: var(--font-cinzel), "Cinzel", serif;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    /* free, native scrolling (no snapping: it fought the guest's thumb on phones);
+       in-page links glide */
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background: var(--color-paper);
+  }
+  html.is-sealed,
+  html.menu-open {
+    overflow: hidden;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-gold-soft) 45%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  /* warm paper: base colour + grain tile; used on every page */
+  .paper {
+    background-color: var(--color-paper);
+    background-image: url("/textures/paper-grain.webp");
+    background-size: 180px 180px;
+  }
+  .label-caps {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .gold-text {
+    background: linear-gradient(176deg, #f3dc9a 0%, #c9973f 38%, #9a6b22 62%, #e2c070 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* the inspiration site's gold, used on the Phere heading */
+  .gold-text-deep {
+    background: linear-gradient(180deg, #d9b56a 0%, #a8782c 55%, #8a5f20 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* ---------- idle motion (all transform / opacity) ---------- */
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(calc(var(--amp, 1deg) * -1));
+  }
+  50% {
+    transform: rotate(var(--amp, 1deg));
+  }
+}
+.sway {
+  transform-origin: 50% 0%;
+  animation: sway var(--dur, 6s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform;
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  22% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+  41% {
+    opacity: 0.62;
+    transform: scale(0.97);
+  }
+  63% {
+    opacity: 0.92;
+    transform: scale(1.12);
+  }
+  80% {
+    opacity: 0.68;
+    transform: scale(1.02);
+  }
+}
+.flicker {
+  animation: flicker var(--dur, 2.6s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* a living flame: stretches and settles from its base (Phere fire and diyas) */
+@keyframes fire-flicker {
+  0%, 100% { transform: scale(1, 1); opacity: 0.95; }
+  25% { transform: scale(0.96, 1.06); opacity: 1; }
+  50% { transform: scale(1.03, 0.95); opacity: 0.9; }
+  75% { transform: scale(0.98, 1.04); opacity: 1; }
+}
+.fire-flicker {
+  animation: fire-flicker 1.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.float-y {
+  animation: float-y 5.5s ease-in-out infinite;
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  55%,
+  100% {
+    transform: translateX(230%) skewX(-18deg);
+  }
+}
+
+@keyframes cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+.cue {
+  animation: cue 2.4s ease-in-out infinite;
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sway,
+  .flicker,
+  .fire-flicker,
+  .float-y,
+  .cue,
+  .shimmer {
+    animation: none !important;
+  }
+}
+
+/* ---------- Phase 2 loops ---------- */
+
+@keyframes flap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(-0.55);
+  }
+}
+.flap {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flap 0.32s ease-in-out infinite;
+}
+
+/* sky lanterns: rise and fade (Sangeet) */
+@keyframes rise {
+  0% {
+    transform: translate(0, 0) rotate(-2deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(var(--drift, 10px), var(--rise, -380px)) rotate(3deg);
+    opacity: 0;
+  }
+}
+.rise {
+  animation: rise var(--dur, 18s) linear var(--delay, 0s) infinite;
+  opacity: 0;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+.twinkle {
+  animation: twinkle var(--dur, 3s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flap,
+  .rise,
+  .twinkle {
+    animation: none !important;
+  }
+  .rise {
+    opacity: 0;
+  }
+}
