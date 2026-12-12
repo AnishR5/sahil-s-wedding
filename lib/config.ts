@@ -50,12 +50,8 @@ export const VENUE = {
 } as const;
 
 export const SITE = {
-  /**
-   * TODO: the live address once deployed (e.g. "https://vedika-sahil.example").
-   * Link previews need it to find the share image. On Vercel the project's
-   * production URL is used automatically while this is null.
-   */
-  url: null as string | null,
+  /** the live address; link previews use it to find the share image */
+  url: "https://sahil-vedika-invitation.vercel.app" as string | null,
   title: "Sahil & Vedika: Wedding Invitation",
   description:
     "You are warmly invited to the wedding celebrations of Sahil & Vedika on 26 & 27 January at Osara Agri Tourism, Narayangaon, Pune.",

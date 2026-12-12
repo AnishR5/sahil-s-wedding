@@ -32,8 +32,9 @@ Placeholders still open (each marked `TODO`):
 - `MUSIC_SRC` points to `public/audio/theme.mp3`, which does not exist yet. Until it
   does, the music button stays hidden. Add an mp3 there and it appears (music is off
   until the guest taps it).
-- `SITE.url` is `null`. Set it to the live address once deployed so link previews
-  (WhatsApp, iMessage) can find the share image. On Vercel it is filled in automatically.
+- `SITE.url` is the live address, https://sahil-vedika-invitation.vercel.app (Vercel).
+  Link previews (WhatsApp, iMessage) use it to find the share image; change it if the
+  site moves to its own domain.
 
 Names are shown groom first ("Sahil & Vedika"); the order comes from `PARTNERS` and
 `COUPLE.displayNames` in `lib/config.ts`.
