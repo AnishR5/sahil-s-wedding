@@ -96,17 +96,18 @@ export default function EventSection({ event, scene, children, eager = false }: 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const sideY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [60, -60]);
 
-  // The page builds itself as it scrolls in: the painting opens through an arched
-  // window and settles, then the hanging decorations drop into place (text follows
-  // via its own reveal). Scroll-linked, so it plays back in reverse when scrolling up.
+  // The page builds itself as it scrolls in: the painting comes into focus (from soft,
+  // dim and gently zoomed to sharp and settled), then the hanging decorations drop into
+  // place (text follows via its own reveal). Scroll-linked, so it reverses when scrolling up.
   const { scrollYProgress: enter } = useScroll({ target: ref, offset: ["start end", "start 0.12"] });
   const build = useSpring(enter, { stiffness: 150, damping: 32, mass: 0.5 });
-  const windowClip = useTransform(build, (v) => {
+  const artFocus = useTransform(build, (v) => {
     if (v >= 0.995) return "none";
     const e = 1 - v;
-    return `inset(${(24 * e).toFixed(2)}% ${(16 * e).toFixed(2)}% 0% round ${(50 * e).toFixed(2)}% ${(50 * e).toFixed(2)}% 0 0 / ${(32 * e).toFixed(2)}% ${(32 * e).toFixed(2)}% 0 0)`;
+    return `blur(${(10 * e).toFixed(2)}px) brightness(${(1 - 0.18 * e).toFixed(3)})`;
   });
-  const artScale = useTransform(build, [0, 1], [1.16, 1]);
+  const artOpacity = useTransform(build, [0, 0.6], [0.35, 1]);
+  const artScale = useTransform(build, [0, 1], [1.1, 1]);
   const decoY = useTransform(build, [0.4, 1], ["-12%", "0%"]);
   const decoOpacity = useTransform(build, [0.4, 0.85], [0, 1]);
 
@@ -141,7 +142,6 @@ export default function EventSection({ event, scene, children, eager = false }: 
         style={{
           "--a": aspect,
           height: `min(100svh, calc(100vw / ${aspect * (1 - MAX_CROP)}))`,
-          ...(reduce ? {} : { clipPath: windowClip }),
         } as React.CSSProperties}
       >
         <div
@@ -154,7 +154,7 @@ export default function EventSection({ event, scene, children, eager = false }: 
             backgroundSize: "cover",
           }}
         >
-          <motion.div className="absolute inset-0 origin-[50%_70%]" style={reduce ? undefined : { scale: artScale }}>
+          <motion.div className="absolute inset-0 origin-[50%_70%]" style={reduce ? undefined : { scale: artScale, filter: artFocus, opacity: artOpacity }}>
           {art ? (
             <Image
               src={art.src}

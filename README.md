@@ -54,6 +54,7 @@ confirm you have the right to use each one, or replace it** (swap the path in `l
 | `01-seal-crest` | Reference crest (shows "HM") | **Not rendered.** |
 | `09-seal` | The couple's seal, supplied by the client: "SV" monogram, "SAHIL & VEDIKA" (groom first, as supplied) | Rendered on the envelope, menu, footer and share image. Cut round by `scripts/cut-seal.py` into `public/illustrations/09-seal.webp` and `art-src/9-seal-og.png`. |
 | `10-phere` | Third-party illustration supplied by the client (736px wide, so slightly soft on large screens). Sample wording and the artist's credits painted out, with the artist's permission. | Rendered. Needs clearance, ideally a full-resolution file from the artist. |
+| `11-card-floral` | The invitation card: a floral stationery design by a designer friend of the client, used with their permission (732px wide). Sample wording painted out and the card cut into top, repeating middle and bottom slices by `scripts/card-clean.py`, so it stretches to a phone screen. | Rendered. A larger file from the designer would make it sharper. |
 | `02-card-reference` | Invitation template sample (sample names baked in) | **Not rendered.** The card is rebuilt in SVG/CSS. |
 | `03-engagement` | Third-party illustration | Rendered. Needs clearance. |
 | `04-haldi` | Third-party illustration (right edge cropped in the original) | Rendered. Needs clearance. |

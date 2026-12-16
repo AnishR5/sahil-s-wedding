@@ -1,49 +1,47 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
-import ArchFrame from "@/components/decorations/ArchFrame";
 import Divider from "@/components/decorations/Divider";
-import { CornerSpray, FootPlant, SAGE_TILE, TRELLIS_TILE, Vine } from "@/components/decorations/BotanicalBorder";
 import { COUPLE, DATES, PARTNERS, VENUE, WEDDING_YEAR } from "@/lib/config";
 import { fadeUp, stagger } from "@/lib/motion";
 
-const WINDOW = { w: 50, h: 100 };
+/** the designer's card art (scripts/card-clean.py), 732 px wide, cut in three */
+const CARD_W = 732;
+const TOP_H = 490;
+const MID_H = 59;
+const BOTTOM_H = 475;
+const cq = (px: number) => `${((px / CARD_W) * 100).toFixed(3)}cqw`;
 
 /**
- * The face of the invitation card (layout of reference Image 2, our words).
- * Fills whatever box it's given: sizes are container-relative, so the same face
- * is used full-screen and as the miniature that slides out of the envelope.
+ * The face of the invitation card: the designer's floral card (used with their
+ * permission, sample wording painted out) with our words in its centre panel.
+ * The top and bottom slices keep their proportions and the plain middle strip
+ * repeats, so the card fills a tall phone screen without cropping the flowers.
+ * Sizes are container-relative, so the same face is used full-screen and as the
+ * miniature that slides out of the envelope.
  */
 export function CardFace({ decorative = false, revealed = true }: { decorative?: boolean; revealed?: boolean }) {
   const Names = decorative ? "p" : "h1";
   return (
-    <div className="absolute inset-0 overflow-hidden [container-type:size]" aria-hidden={decorative || undefined}>
-      {/* sage outer band */}
-      <div className="absolute inset-0" style={{ backgroundImage: SAGE_TILE }} />
-      {/* mustard trellis field */}
-      <div className="absolute inset-[3.4cqmin] shadow-[inset_0_0_0_1px_rgba(140,100,36,.45)]" style={{ backgroundImage: TRELLIS_TILE }} />
-      <div className="absolute inset-[3.4cqmin] bg-gradient-to-b from-[#fff6dc]/25 via-transparent to-[#7a5a1e]/10" />
-
-      {/* climbing vines + corner sprays + foot plants */}
-      <Vine className="absolute bottom-[4cqh] left-[1.5cqw] h-[86cqh] w-[17cqw]" />
-      <Vine className="absolute bottom-[4cqh] right-[1.5cqw] h-[86cqh] w-[17cqw]" mirror />
-      <CornerSpray className="absolute left-[3cqw] top-[2.5cqh] w-[34cqw]" />
-      <CornerSpray className="absolute right-[3cqw] top-[2.5cqh] w-[34cqw]" mirror />
-
-      {/* arched cream window */}
+    <div className="absolute inset-0 overflow-hidden bg-[#E6DFD3] [container-type:size]" aria-hidden={decorative || undefined}>
       <div
-        className="absolute left-1/2 top-[9cqh] -translate-x-1/2 drop-shadow-[0_2px_6px_rgba(74,46,42,0.18)]"
-        style={{ width: `min(74cqw, ${(82 * WINDOW.w) / WINDOW.h}cqh)` }}
-      >
-        <ArchFrame w={WINDOW.w} h={WINDOW.h} arch={{ lobes: 4, head: 0.62 }} fill="#FBF4E6" contentClassName="paper">
+        className="absolute inset-x-0"
+        style={{ top: cq(TOP_H - 1), bottom: cq(BOTTOM_H - 1), backgroundImage: "url(/illustrations/11-card-floral-mid.webp)", backgroundSize: `100cqw ${cq(MID_H)}`, backgroundRepeat: "repeat-y" }}
+      />
+      <Image src="/illustrations/11-card-floral-top.webp" alt="" width={CARD_W} height={TOP_H} sizes="(min-width: 768px) 640px, 100vw" quality={85} loading="eager" draggable={false} className="absolute left-0 top-0 h-auto w-full select-none" />
+      <Image src="/illustrations/11-card-floral-bottom.webp" alt="" width={CARD_W} height={BOTTOM_H} sizes="(min-width: 768px) 640px, 100vw" quality={85} loading="eager" draggable={false} className="absolute bottom-0 left-0 h-auto w-full select-none" />
+
+      {/* the words, inside the panel */}
+      <div className="absolute flex items-center justify-center" style={{ left: cq(176), right: cq(174), top: cq(205), bottom: cq(214) }}>
           <motion.div
-            className="flex h-full flex-col items-center justify-center px-[9%] pb-[6%] pt-[26%] text-center [container-type:inline-size]"
+            className="flex w-full flex-col items-center text-center [container-type:inline-size]"
             variants={stagger(0.11, decorative ? 0 : 0.35)}
             initial={decorative ? false : "hidden"}
             animate={revealed ? "show" : "hidden"}
           >
-            <motion.p variants={fadeUp} className="font-script leading-none text-maroon" style={{ fontSize: "clamp(1.35rem, 9cqw, 2.1rem)" }}>
+            <motion.p variants={fadeUp} className="font-script leading-none text-maroon" style={{ fontSize: "clamp(1.2rem, 9.5cqw, 2rem)" }}>
               Together with their families
             </motion.p>
             <motion.div variants={fadeUp} className="mt-[5cqw]">
@@ -53,7 +51,7 @@ export function CardFace({ decorative = false, revealed = true }: { decorative?:
                 <span className="block">{PARTNERS[1].first}</span>
               </Names>
             </motion.div>
-            <motion.p variants={fadeUp} className="mt-[5cqw] max-w-[24ch] text-balance text-ink-soft" style={{ fontSize: "clamp(1rem, 5.6cqw, 1.2rem)", lineHeight: 1.5 }}>
+            <motion.p variants={fadeUp} className="mt-[5cqw] max-w-[24ch] text-balance text-ink-soft" style={{ fontSize: "clamp(0.95rem, 6.4cqw, 1.2rem)", lineHeight: 1.5 }}>
               request the pleasure of your company at the celebrations of their wedding
             </motion.p>
             <motion.div variants={fadeUp} className="mt-[4cqw]">
@@ -63,17 +61,13 @@ export function CardFace({ decorative = false, revealed = true }: { decorative?:
               {DATES.range}
               {WEDDING_YEAR ? ` ${WEDDING_YEAR}` : null}
             </motion.p>
-            <motion.p variants={fadeUp} className="mt-[2.5cqw] text-ink-soft" style={{ fontSize: "clamp(1rem, 5.4cqw, 1.15rem)", lineHeight: 1.45 }}>
+            <motion.p variants={fadeUp} className="mt-[2.5cqw] text-ink-soft" style={{ fontSize: "clamp(0.95rem, 6.2cqw, 1.15rem)", lineHeight: 1.45 }}>
               {VENUE.name}
               <br />
               {VENUE.place}
             </motion.p>
           </motion.div>
-        </ArchFrame>
       </div>
-
-      <FootPlant className="absolute bottom-[3.2cqh] left-[9cqw] w-[20cqw]" />
-      <FootPlant className="absolute bottom-[3.2cqh] right-[9cqw] w-[20cqw]" mirror />
     </div>
   );
 }
@@ -81,14 +75,10 @@ export function CardFace({ decorative = false, revealed = true }: { decorative?:
 export default function InvitationCard({ revealed }: { revealed: boolean }) {
   return (
     <section id="invitation" aria-label="Invitation" className="paper relative flex h-[100svh] items-center justify-center overflow-hidden">
-      {/* desktop: the card sits on a warm table of paper with faint vines either side */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(141,156,98,0.18)_100%)]" />
-        <Vine className="absolute bottom-0 left-[6%] h-[80%] w-40 opacity-20" density={0.8} />
-        <Vine className="absolute bottom-0 right-[6%] h-[80%] w-40 opacity-20" density={0.8} mirror />
-      </div>
+      {/* desktop: the card rests on soft rose paper */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(ellipse_at_center,#F3D9D6_0%,#E8C2C0_100%)] md:block" />
 
-      <div data-card-panel className="relative h-full w-full md:aspect-[0.64] md:h-[calc(100svh-3rem)] md:w-auto md:max-w-[640px] md:shadow-[0_18px_50px_-20px_rgba(74,46,42,0.45)]">
+      <div data-card-panel className="relative h-full w-full md:aspect-[0.64] md:h-[calc(100svh-3rem)] md:w-auto md:max-w-[640px] md:shadow-[0_22px_50px_-18px_rgba(122,30,48,0.45)]">
         <CardFace revealed={revealed} />
       </div>
 

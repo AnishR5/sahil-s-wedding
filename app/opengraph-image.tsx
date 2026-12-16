@@ -11,9 +11,9 @@ export const alt = `${COUPLE.displayNames}: wedding invitation, ${DATES.range}, 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const GOLD = "#B8893B";
-const MAROON = "#7A2E3A";
-const INK = "#4A2E2A";
+const GOLD = "#D9B46A";
+const CHAMPAGNE = "#F3DFAE";
+const MOON = "#E8DCC4";
 
 const dates = withYear(DATES.range);
 const LABEL = "You are invited";
@@ -40,7 +40,7 @@ export default async function Image() {
           height: "100%",
           display: "flex",
           alignItems: "center",
-          background: "radial-gradient(ellipse 70% 80% at 62% 50%, #FFF9EE 0%, #F7ECD8 60%, #EFDFC3 100%)",
+          background: "radial-gradient(ellipse 75% 85% at 50% 48%, #7A1E30 0%, #4A0F1C 72%)",
           padding: 28,
         }}
       >
@@ -59,12 +59,12 @@ export default async function Image() {
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- the image renderer takes plain img */}
-          <img src={seal} width={sealW} height={sealW} alt="" style={{ borderRadius: sealW / 2 }} />
+          <img src={seal} width={sealW} height={sealW} alt="" style={{ borderRadius: sealW / 2, boxShadow: "0 10px 30px rgba(0,0,0,0.45)" }} />
 
-          <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", color: INK }}>
-            <div style={{ fontFamily: "Jost", fontSize: 24, letterSpacing: 6, color: MAROON }}>{LABEL.toUpperCase()}</div>
+          <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", color: MOON }}>
+            <div style={{ fontFamily: "Jost", fontSize: 24, letterSpacing: 6, color: GOLD }}>{LABEL.toUpperCase()}</div>
             <div style={{ fontFamily: "Pinyon", fontSize: 48, color: GOLD, marginTop: 6 }}>{SCRIPT}</div>
-            <div style={{ fontFamily: "Cormorant", fontSize: 100, lineHeight: 1, color: MAROON, marginTop: 4 }}>
+            <div style={{ fontFamily: "Cormorant", fontSize: 100, lineHeight: 1, color: CHAMPAGNE, marginTop: 4 }}>
               {COUPLE.displayNames}
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 28 }}>
@@ -73,7 +73,7 @@ export default async function Image() {
               <div style={{ width: 90, height: 1.5, background: GOLD }} />
             </div>
             <div style={{ fontFamily: "Cormorant", fontSize: 50, marginTop: 22 }}>{dates}</div>
-            <div style={{ fontFamily: "Jost", fontSize: 26, marginTop: 10, color: "#6B4A42" }}>
+            <div style={{ fontFamily: "Jost", fontSize: 26, marginTop: 10, color: MOON }}>
               {`${VENUE.name} · ${VENUE.place}`}
             </div>
           </div>
