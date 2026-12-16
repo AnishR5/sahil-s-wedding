@@ -3,6 +3,8 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import EventSection from "./EventSection";
+import PetalShower from "@/components/decorations/PetalShower";
+import { ART } from "@/lib/assets";
 import { getEvent } from "@/lib/events";
 
 const event = getEvent("sangeet");
@@ -48,7 +50,8 @@ const TWINKLES = Array.from({ length: 16 }, (_, i) => ({
 
 /**
  * Step 5, Sangeet & After Party (Image 5). Signature: a few sky lanterns drift
- * up and fade, with gentle scroll parallax; the string lights twinkle.
+ * up and fade, with gentle scroll parallax; the string lights twinkle; flakes of
+ * gold foil glint as they drift down, like a celebration's last confetti.
  * Light text over a soft dusk scrim so it stays readable.
  */
 export default function SangeetSection() {
@@ -73,6 +76,7 @@ export default function SangeetSection() {
             }}
           />
         ))}
+        <PetalShower kinds={["gold"]} count={14} size={[1.3, 2.4]} duration={[13, 20]} fall={(ART["05-sangeet"].height / ART["05-sangeet"].width) * 100 + 10} seed={5} />
         <motion.div className="absolute inset-0" style={{ y: parallax }}>
           {LANTERNS.map((l, i) => (
             <div

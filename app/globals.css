@@ -10,6 +10,11 @@
   --color-ink-soft: #6b4a42;
   --color-maroon: #7a2e3a;
   --color-ivory: #fff8ec;
+  /* oxblood maroon surfaces: opening, Venue and closing pages */
+  --color-night: #4a0f1c;
+  --color-night-glow: #7a1e30;
+  --color-champagne: #f3dfae;
+  --color-moon: #e8dcc4;
 
   --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-script: var(--font-pinyon), "Pinyon Script", cursive;
@@ -53,6 +58,16 @@
     background-color: var(--color-paper);
     background-image: url("/textures/paper-grain.webp");
     background-size: 180px 180px;
+  }
+  /* oxblood maroon, lit softly from the centre, with the same paper grain as texture */
+  .night {
+    background-color: var(--color-night);
+    background-image:
+      radial-gradient(ellipse 90% 70% at 50% 42%, var(--color-night-glow) 0%, var(--color-night) 72%),
+      url("/textures/paper-grain.webp");
+    background-size: auto, 180px 180px;
+    background-blend-mode: normal, overlay;
+    color: var(--color-moon);
   }
   .label-caps {
     font-family: var(--font-sans);
@@ -123,75 +138,47 @@
   animation: flicker var(--dur, 2.6s) ease-in-out var(--delay, 0s) infinite;
 }
 
-/* a living flame: stretches and settles from its base (Phere fire and diyas) */
-@keyframes fire-flicker {
-  0%, 100% { transform: scale(1, 1); opacity: 0.95; }
-  25% { transform: scale(0.96, 1.06); opacity: 1; }
-  50% { transform: scale(1.03, 0.95); opacity: 0.9; }
-  75% { transform: scale(0.98, 1.04); opacity: 1; }
+/* petal shower (components/decorations/PetalShower.tsx): fall, drift, tumble */
+@keyframes petal-fall {
+  0% { transform: translate3d(0, -12cqw, 0); opacity: 0; }
+  7% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translate3d(0, var(--fall, 185cqw), 0); opacity: 0; }
 }
-@keyframes ember {
-  0% { transform: translate(0, 0); opacity: 0; }
-  15% { opacity: 1; }
-  100% { transform: translate(var(--dx, 4px), -46px); opacity: 0; }
+@keyframes petal-sway {
+  0%, 100% { transform: translateX(calc(var(--sway, 4cqw) * -1)) rotate(-10deg); }
+  50% { transform: translateX(var(--sway, 4cqw)) rotate(10deg); }
 }
-.ember {
-  animation: ember var(--dur, 2.6s) ease-out var(--delay, 0s) infinite;
+@keyframes petal-tumble {
+  0% { transform: perspective(240px) rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  25% { transform: perspective(240px) rotateX(55deg) rotateY(20deg) rotateZ(calc(90deg * var(--spin, 1))); }
+  50% { transform: perspective(240px) rotateX(10deg) rotateY(68deg) rotateZ(calc(180deg * var(--spin, 1))); }
+  75% { transform: perspective(240px) rotateX(-50deg) rotateY(24deg) rotateZ(calc(270deg * var(--spin, 1))); }
+  100% { transform: perspective(240px) rotateX(0deg) rotateY(0deg) rotateZ(calc(360deg * var(--spin, 1))); }
 }
-.fire-flicker {
-  animation: fire-flicker 1.6s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
+.petal-fall {
+  animation: petal-fall var(--dur, 14s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
 }
-
-@keyframes float-y {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
+.petal-sway {
+  animation: petal-sway var(--sdur, 4s) ease-in-out var(--sdelay, 0s) infinite;
 }
-.float-y {
-  animation: float-y 5.5s ease-in-out infinite;
+.petal-tumble {
+  animation: petal-tumble var(--tdur, 5s) linear var(--tdelay, 0s) infinite;
 }
-
-@keyframes shimmer-sweep {
-  0% {
-    transform: translateX(-130%) skewX(-18deg);
-  }
-  55%,
-  100% {
-    transform: translateX(230%) skewX(-18deg);
-  }
+.petal-shower[data-paused] * {
+  animation-play-state: paused;
 }
-
-@keyframes cue {
-  0%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.55;
-  }
-  50% {
-    transform: translateY(6px);
-    opacity: 1;
-  }
-}
-.cue {
-  animation: cue 2.4s ease-in-out infinite;
-}
-
-
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  .petal-shower {
+    display: none;
+  }
   .sway,
   .flicker,
-  .fire-flicker,
-  .ember,
   .float-y,
   .cue,
   .shimmer {

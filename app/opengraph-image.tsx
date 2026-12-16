@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
-import { COUPLE, DATES, PARTNERS, VENUE, withYear } from "@/lib/config";
-import { OgSeal, SEAL_LETTERS, loadGoogleFont, nonNull } from "@/lib/og";
+import { COUPLE, DATES, VENUE, withYear } from "@/lib/config";
+import { loadGoogleFont, loadSealDataUrl, nonNull } from "@/lib/og";
 
 /**
  * The link preview (WhatsApp, iMessage, social): seal on the left, names, dates and
@@ -20,7 +20,8 @@ const LABEL = "You are invited";
 const SCRIPT = "to celebrate";
 
 export default async function Image() {
-  const display = `${PARTNERS[0].initial}${PARTNERS[1].initial}${COUPLE.displayNames}${dates}`;
+  const display = `${COUPLE.displayNames}${dates}`;
+  const seal = await loadSealDataUrl();
   const fonts = nonNull(
     await Promise.all([
       loadGoogleFont({ family: "Cormorant Garamond", weight: 600, name: "Cormorant" }, display),
@@ -29,23 +30,7 @@ export default async function Image() {
     ])
   );
 
-  const sealW = 300;
-  const k = sealW / SEAL_LETTERS.viewW;
-  const sealH = SEAL_LETTERS.viewH * k;
-  const letter = SEAL_LETTERS.size * k;
-  const letterBox = (cx: number) => ({
-    position: "absolute" as const,
-    left: cx * k - letter / 2,
-    width: letter,
-    top: SEAL_LETTERS.baseline * k - letter * 0.86,
-    height: letter,
-    display: "flex",
-    justifyContent: "center",
-    fontFamily: "Cormorant",
-    fontSize: letter,
-    lineHeight: 1,
-    color: "#6E1423",
-  });
+  const sealW = 320;
 
   return new ImageResponse(
     (
@@ -73,11 +58,8 @@ export default async function Image() {
             gap: 64,
           }}
         >
-          <div style={{ position: "relative", width: sealW, height: sealH, display: "flex" }}>
-            <OgSeal width={sealW} height={sealH} />
-            <div style={letterBox(SEAL_LETTERS.xV)}>{PARTNERS[0].initial}</div>
-            <div style={letterBox(SEAL_LETTERS.xS)}>{PARTNERS[1].initial}</div>
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- the image renderer takes plain img */}
+          <img src={seal} width={sealW} height={sealW} alt="" style={{ borderRadius: sealW / 2 }} />
 
           <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", color: INK }}>
             <div style={{ fontFamily: "Jost", fontSize: 24, letterSpacing: 6, color: MAROON }}>{LABEL.toUpperCase()}</div>

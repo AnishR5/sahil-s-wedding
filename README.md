@@ -26,9 +26,8 @@ Placeholders still open (each marked `TODO`):
 
 - `WEDDING_YEAR` is `null`, so no year is shown anywhere. Set it to show the year.
 - `VENUE.address` is `null`, so the Venue page shows "Full address to be added".
-- The map embed searches "Osara Agri Tourism Narayangaon". Google currently labels the
-  pin "Yashodhan Agri Tourism AKA Osara Agri Tourism". Confirm that is the right place,
-  or set `VENUE.embedQuery = null` to hide the map and keep the two buttons.
+- The venue is The Silk Routee Resort and Spa, Manchar. The map embed uses the resort's
+  coordinates from the client's Google Maps link, so the pin lands on it exactly.
 - `MUSIC_SRC` points to `public/audio/theme.mp3`, which does not exist yet. Until it
   does, the music button stays hidden. Add an mp3 there and it appears (music is off
   until the guest taps it).
@@ -39,12 +38,11 @@ Placeholders still open (each marked `TODO`):
 Names are shown bride first ("Vedika & Sahil"); the order comes from `PARTNERS` and
 `COUPLE.displayNames` in `lib/config.ts`.
 
-The Phere page is an original SVG scene (`components/decorations/PhereScene.tsx`): a
-domed mandap on gold pillars, the havan kund with a live fire, and the couple walking
-around it, tied by the gathbandhan. Its two short lines of wording, "The sacred union"
-and "Seven steps, seven vows —", came from the inspiration project and are easy to
-change or remove (`components/invitation/PhereSection.tsx`).
-"Muhurat" labels the Varmala time (`timeLabel` in `lib/events.ts`).
+The Phere page uses the client's chosen reference illustration (`art-src/ref-phere.jpg`)
+as its art. `scripts/phere-clean.py` paints its sample wording out of the sky, and also
+paints out the four rose garlands, which come back as swaying layers
+(`scripts/cut-layers.py`). The artist's two "Designed by @illustrationpalette" credits
+are painted out too; the client confirmed the artist, a friend, gave permission.
 
 ## Artwork and clearance ⚠️
 
@@ -53,14 +51,16 @@ confirm you have the right to use each one, or replace it** (swap the path in `l
 
 | File | Source | Status |
 |---|---|---|
-| `01-seal-crest` | Reference crest (shows "HM") | **Not rendered.** The seal is an original SVG lotus rosette with live "V S" initials (`components/decorations/Seal.tsx`), chosen by the client. |
+| `01-seal-crest` | Reference crest (shows "HM") | **Not rendered.** |
+| `09-seal` | The couple's seal, supplied by the client: "SV" monogram, "SAHIL & VEDIKA" (groom first, as supplied) | Rendered on the envelope, menu, footer and share image. Cut round by `scripts/cut-seal.py` into `public/illustrations/09-seal.webp` and `art-src/9-seal-og.png`. |
+| `10-phere` | Third-party illustration supplied by the client (736px wide, so slightly soft on large screens). Sample wording and the artist's credits painted out, with the artist's permission. | Rendered. Needs clearance, ideally a full-resolution file from the artist. |
 | `02-card-reference` | Invitation template sample (sample names baked in) | **Not rendered.** The card is rebuilt in SVG/CSS. |
 | `03-engagement` | Third-party illustration | Rendered. Needs clearance. |
 | `04-haldi` | Third-party illustration (right edge cropped in the original) | Rendered. Needs clearance. |
 | `05-sangeet` | Third-party illustration | Rendered. Needs clearance. |
 | `06-varmala` | Template sample (sample text baked in; only 281px wide) | **Not rendered.** Replaced by `08-varmala`. |
 | `07-mayra` | Third-party illustration (screenshot magnifier painted out) | Rendered. Needs clearance. |
-| `08-varmala` | Third-party illustration supplied by the couple (screenshot magnifier painted out; mandap removed at the client's request and the couple re-set in a repainted garden, `scripts/varmala-no-mandap.py`; 736px wide, so slightly soft on large screens). **The artist's signature is visible across the bottom of the lehenga and has deliberately been left in.** | Rendered. Needs clearance, ideally a full-resolution file from the artist. |
+| `08-varmala` | Third-party illustration supplied by the couple (screenshot magnifier painted out; 736px wide, so slightly soft on large screens). **The artist's signature is visible across the bottom of the lehenga and has deliberately been left in.** | Rendered. Needs clearance, ideally a full-resolution file from the artist. |
 
 ### Image pipeline
 

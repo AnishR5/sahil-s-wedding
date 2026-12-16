@@ -1,5 +1,5 @@
-import { Children, Fragment, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
-import { SEAL_LETTER_POS, SealArt } from "@/components/decorations/Seal";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
 /**
  * Helpers for the build-time share image and icons (app/opengraph-image.tsx,
@@ -32,27 +32,8 @@ export function nonNull<T>(xs: (T | null)[]): T[] {
   return xs.filter((x): x is T => x !== null);
 }
 
-/**
- * The seal for the share image, without its live letters: the image renderer has no
- * fonts inside SVG, so the initials are drawn on top as real text instead.
- * (viewBox 240×240; letter positions in SEAL_LETTERS.)
- */
-export function OgSeal({ width, height }: { width: number; height: number }) {
-  return flatten(<SealArt uid="og" letters={false} width={width} height={height} />);
+/** The couple's seal as a data URL for the share image (art-src/9-seal-og.png, 360px). */
+export async function loadSealDataUrl() {
+  const png = await readFile(join(process.cwd(), "art-src/9-seal-og.png"));
+  return `data:image/png;base64,${png.toString("base64")}`;
 }
-
-/**
- * The image renderer accepts only plain tags inside <svg>, so expand the seal's small
- * hook-free sub-components (Leaf, Pomegranate, …) and fragments into plain elements.
- */
-function flatten(node: ReactNode): ReactNode {
-  if (Array.isArray(node)) return node.map(flatten);
-  if (!isValidElement(node)) return node;
-  const el = node as ReactElement<{ children?: ReactNode }>;
-  if (typeof el.type === "function") return flatten((el.type as (p: unknown) => ReactNode)(el.props));
-  if ((el.type as unknown) === Fragment) return Children.toArray(el.props.children).map(flatten);
-  if (el.props.children === undefined) return el;
-  return cloneElement(el, undefined, ...Children.toArray(el.props.children).map(flatten));
-}
-
-export const SEAL_LETTERS = { viewW: 240, viewH: 240, xV: SEAL_LETTER_POS.xL, xS: SEAL_LETTER_POS.xR, baseline: SEAL_LETTER_POS.baseline, size: SEAL_LETTER_POS.size };

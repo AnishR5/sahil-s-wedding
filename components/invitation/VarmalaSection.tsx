@@ -1,6 +1,7 @@
 "use client";
 
 import EventSection, { SwayLayer } from "./EventSection";
+import PetalShower from "@/components/decorations/PetalShower";
 import { ART } from "@/lib/assets";
 import { getEvent } from "@/lib/events";
 
@@ -34,8 +35,8 @@ function Bulb({ x, y, i }: { x: number; y: number; i: number }) {
 
 /**
  * Step 6, Varmala, on the couple's chosen painting: a golden mandap in a garden.
- * Signature: the jasmine strings sway with their brass bells, and the fairy lights
- * twinkle. 12:38 PM is the muhurat, so the time is set larger with a caption.
+ * Signature: the jasmine strings sway with their brass bells, the fairy lights
+ * twinkle, and rose and jasmine petals shower softly over the couple. 12:38 PM is the muhurat, so the time is set larger with a caption.
  */
 export default function VarmalaSection() {
   return (
@@ -45,6 +46,7 @@ export default function VarmalaSection() {
       ))}
       <SwayLayer layer={L.jasmineLeft} amp={1.4} dur={5.6} delay={-1.2} />
       <SwayLayer layer={L.jasmineRight} amp={1.6} dur={4.9} delay={-3.1} />
+      <PetalShower kinds={["rose", "blush", "blush", "jasmine", "rose", "jasmine"]} count={16} fall={(art.height / art.width) * 100 + 10} seed={8} />
     </EventSection>
   );
 }

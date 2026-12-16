@@ -21,8 +21,10 @@ const jobs = [
   { src: "art-src/5.jpg", out: "05-sangeet", ambient: true },
   { src: "art-src/6.png", out: "06-varmala" }, // reference only, sample text baked in
   { src: "art-src/7-clean.png", out: "07-mayra", ambient: true },
-  // couple's chosen Varmala art, magnifier painted out, mandap removed (scripts/varmala-no-mandap.py)
-  { src: "art-src/8-varmala-open.png", out: "08-varmala-open", ambient: true },
+  // couple's chosen Varmala art; screenshot magnifier button painted out (mirrored patch)
+  { src: "art-src/8-varmala-clean.png", out: "08-varmala", ambient: true },
+  // client's Phere reference: sample wording and the garlands painted out (scripts/phere-clean.py)
+  { src: "art-src/10-phere-base.png", out: "10-phere-night", ambient: true },
 ];
 
 await mkdir(OUT, { recursive: true });

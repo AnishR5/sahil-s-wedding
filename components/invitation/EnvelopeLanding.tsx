@@ -32,20 +32,20 @@ export default function EnvelopeLanding({ onOpening, onOpened }: { onOpening: ()
       {!gone && (
         <motion.div
           key="envelope"
-          className="paper fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden px-6"
+          className="night fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden px-6"
           exit={{ opacity: 0 }}
           transition={{ duration: reduce ? 0.6 : 0.45, ease: EASE }}
         >
-          {/* soft wash of the seal's palette */}
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(255,250,240,0.9)_0%,rgba(143,167,194,0.16)_55%,rgba(194,64,63,0.10)_100%)]" />
+          {/* a faint warm glow behind the envelope */}
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_45%_35%_at_50%_48%,rgba(217,180,106,0.10)_0%,transparent_100%)]" />
 
           <motion.div
             className="relative flex flex-col items-center"
             animate={{ opacity: opening ? 0 : 1, y: opening ? -8 : 0 }}
             transition={{ duration: 0.5, ease: EASE }}
           >
-            <p className="label-caps text-ink-soft">You are invited</p>
-            <p className="mt-1 font-script text-[1.9rem] leading-tight text-maroon">to celebrate {COUPLE.displayNames}</p>
+            <p className="label-caps text-gold-soft">You are invited</p>
+            <p className="mt-1 font-script text-[1.9rem] leading-tight text-champagne">to celebrate {COUPLE.displayNames}</p>
           </motion.div>
 
           <div
@@ -61,14 +61,14 @@ export default function EnvelopeLanding({ onOpening, onOpened }: { onOpening: ()
           <motion.button
             type="button"
             onClick={open}
-            className="relative mt-8 min-h-12 rounded-full border border-gold/70 bg-paper/80 px-7 py-2.5 font-display text-xl font-semibold tracking-wide text-maroon shadow-[0_6px_18px_-10px_rgba(74,46,42,0.6)] transition-colors hover:bg-parchment"
+            className="relative mt-8 min-h-12 rounded-full border border-gold-soft/80 bg-white/[0.04] px-7 py-2.5 font-display text-xl font-semibold tracking-wide text-champagne shadow-[0_6px_18px_-10px_rgba(0,0,0,0.6)] transition-colors hover:bg-white/10"
             animate={{ opacity: opening ? 0 : 1 }}
             transition={{ duration: 0.4 }}
             disabled={opening}
           >
             Open invitation
           </motion.button>
-          <motion.p className="relative mt-2 text-[0.95rem] text-ink-soft" animate={{ opacity: opening ? 0 : 0.85 }}>
+          <motion.p className="relative mt-2 text-[0.95rem] text-moon/80" animate={{ opacity: opening ? 0 : 0.85 }}>
             or tap the envelope
           </motion.p>
         </motion.div>

@@ -83,10 +83,27 @@ cut(M, "07-lotus-center", (384, 236, 530, 598), not_sage, grow=5, string_x=456 -
 cut(M, "07-lotus-right", (536, 338, 650, 596), not_sage, grow=5, string_x=593 - 536)
 
 # ---------- Varmala: the two free-hanging jasmine strings with their brass bells ----------
-V = "public/illustrations/08-varmala-open.webp"
+V = "public/illustrations/08-varmala.webp"
 def jasmine(w, bell_top, bottom):
     m = w // 2
     return [(10, 0), (w - 10, 0), (w - 10, bell_top - 4), (w - 4, bell_top), (w - 2, bottom),
             (2, bottom), (4, bell_top), (10, bell_top - 4)]
 cut(V, "08-jasmine-left", (70, 150, 132, 420), poly=jasmine(62, 230, 268), grow=3)
 cut(V, "08-jasmine-right", (604, 150, 666, 402), poly=jasmine(62, 210, 250), grow=3)
+
+# ---------- Phere: the four floral garlands hanging from the top of the frame ----------
+# Cut from the text-free painting; the page's base image has them painted out
+# (scripts/phere-clean.py), so only these swaying copies are seen.
+P = "art-src/10-phere-clean.png"
+def garland(clear=None):
+    def keep(h, s, v, r, g, b):
+        m = (r / (b + 1e-3) > 0.85) | (v > 0.62)
+        if clear:
+            x1, y1 = clear  # the neighbouring garland's edge inside this box
+            m[:y1, :x1] = False
+        return m
+    return keep
+cut(P, "10-garland-l1", (0, 90, 80, 350), garland(), grow=3)
+cut(P, "10-garland-l2", (78, 0, 156, 262), garland(), grow=3)
+cut(P, "10-garland-r2", (586, 0, 666, 262), garland(), grow=3)
+cut(P, "10-garland-r1", (656, 90, 736, 350), garland(clear=(14, 172)), grow=3)

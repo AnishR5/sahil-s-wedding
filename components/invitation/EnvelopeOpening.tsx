@@ -124,11 +124,11 @@ const EnvelopeOpening = forwardRef<EnvelopeHandle, { className?: string; seal?: 
       {/* wax seal over the flap point, in two halves so it can break */}
       <div className="absolute left-1/2 top-[58%] z-[5] w-[64%] -translate-x-1/2 -translate-y-[58%]">
         <div className="float-y drop-shadow-[0_6px_8px_rgba(74,46,42,0.35)]">
-          <div data-seal-l data-env-part style={{ clipPath: "inset(0 50% 0 0)" }}>
-            {seal ?? <Seal className="h-auto w-full" />}
+          <div data-seal-l data-env-part style={{ clipPath: "inset(0 49.6% 0 0)" }}>
+            {seal ?? <Seal className="h-auto w-full" labelled eager />}
           </div>
           <div data-seal-r data-env-part className="absolute inset-0" style={{ clipPath: "inset(0 0 0 50%)" }}>
-            {seal ?? <Seal className="h-auto w-full" />}
+            {seal ?? <Seal className="h-auto w-full" eager />}
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import EventSection, { SwayLayer } from "./EventSection";
+import PetalShower from "@/components/decorations/PetalShower";
 import { ART } from "@/lib/assets";
 import { getEvent } from "@/lib/events";
 
@@ -24,7 +25,8 @@ function Bird() {
 
 /**
  * Step 4, Haldi (Image 4). Signature: marigold strings, the bell charm and the
- * birdcage sway; a small yellow bird flies across once as the page arrives.
+ * birdcage sway; marigold and yellow rose petals drift down, turning as they fall;
+ * a small yellow bird flies across once as the page arrives.
  * Nothing sits near the right edge, where the art bleeds.
  */
 export default function HaldiSection() {
@@ -35,6 +37,7 @@ export default function HaldiSection() {
       <SwayLayer layer={L.marigoldShort} amp={2} dur={5.1} delay={-3.2} />
       <SwayLayer layer={L.bellCharm} amp={2.4} dur={4.4} delay={-0.9} />
       <SwayLayer layer={L.birdcage} amp={0.9} dur={7.2} delay={-2.4} />
+      <PetalShower kinds={["marigold", "marigold", "yellow", "marigold", "blush"]} count={18} fall={ART["04-haldi"].height / ART["04-haldi"].width * 100 + 10} seed={4} />
 
       <motion.div
         aria-hidden

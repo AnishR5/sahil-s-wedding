@@ -106,10 +106,11 @@ export const events: WeddingEvent[] = [
     date: DATES.day2,
     time: "6:00 PM",
     venue: VENUE.full,
-    art: null,
-    textBox: { top: 0, left: 0, width: 100, height: 100 },
-    tone: "ink",
-    palette: { wash: "#F3E3C8", accent: "#7A2E3A" },
+    art: "10-phere",
+    // open night sky between the garlands and the mandap's dome
+    textBox: { top: 21, left: 15, width: 70, height: 29 },
+    tone: "ivory",
+    palette: { wash: "#1B2740", accent: "#E9C98A" },
   },
 ];
 

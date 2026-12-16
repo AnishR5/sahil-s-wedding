@@ -32,21 +32,20 @@ export function withYear(date: string): string {
 }
 
 export const VENUE = {
-  name: "Osara Agri Tourism",
-  place: "Narayangaon, Pune",
-  full: "Osara Agri Tourism, Narayangaon, Pune",
+  name: "The Silk Routee Resort and Spa",
+  place: "Manchar, Pune",
+  full: "The Silk Routee Resort and Spa, Manchar, Pune",
   /**
    * TODO: full street address and pincode have not been provided.
    * Set to the real address; while null the Venue page shows a labelled placeholder.
    */
   address: null as string | null,
-  mapsUrl: "https://maps.app.goo.gl/YCY1fxpmfKGJkP3N7?g_st=iw",
+  mapsUrl: "https://maps.app.goo.gl/wNd7C2zUBPwXtBjQ8",
   /**
-   * Keyless Google Maps embed, by text search.
-   * TODO: verify the pin lands on Osara Agri Tourism before going live.
-   * Set to null to hide the map and keep only the buttons.
+   * Keyless Google Maps embed. Uses the resort's coordinates from the client's maps link,
+   * so the pin lands exactly on it. Set to null to hide the map and keep only the buttons.
    */
-  embedQuery: "Osara Agri Tourism Narayangaon" as string | null,
+  embedQuery: "19.0291444,73.951019" as string | null,
 } as const;
 
 export const SITE = {
@@ -54,8 +53,8 @@ export const SITE = {
   url: "https://sahil-vedika-invitation.vercel.app" as string | null,
   title: "Vedika & Sahil: Wedding Invitation",
   description:
-    "You are warmly invited to the wedding celebrations of Vedika & Sahil on 26 & 27 January at Osara Agri Tourism, Narayangaon, Pune.",
-  themeColor: "#F3E7D2",
+    "You are warmly invited to the wedding celebrations of Vedika & Sahil on 26 & 27 January at The Silk Routee Resort and Spa, Manchar, Pune.",
+  themeColor: "#4A0F1C",
 } as const;
 
 /**
