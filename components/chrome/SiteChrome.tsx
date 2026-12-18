@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Menu } from "lucide-react";
-import { NAV_ORDER } from "@/lib/nav";
+import { navOrder, useNav } from "@/lib/nav";
+import { useT } from "@/lib/i18n";
 import { goToSection, useActiveSection } from "@/lib/useActiveSection";
 import MusicToggle from "./MusicToggle";
 import SectionMenu from "./SectionMenu";
@@ -16,7 +17,9 @@ const ROUND =
 export default function SiteChrome() {
   const menu = useRef<HTMLDialogElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const active = useActiveSection(NAV_ORDER.map((n) => n.id));
+  const t = useT();
+  const nav = useNav();
+  const active = useActiveSection(navOrder(nav).map((n) => n.id));
 
   // keep the page still behind the open menu
   useEffect(() => {
@@ -53,7 +56,7 @@ export default function SiteChrome() {
         <button
           type="button"
           onClick={open}
-          aria-label="Open menu"
+          aria-label={t.chrome.openMenu}
           aria-haspopup="dialog"
           aria-expanded={menuOpen}
           className={ROUND}

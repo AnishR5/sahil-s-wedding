@@ -3,8 +3,8 @@
 import { forwardRef } from "react";
 import { X } from "lucide-react";
 import Seal from "@/components/decorations/Seal";
-import { COUPLE } from "@/lib/config";
-import { NAV, type NavItem } from "@/lib/nav";
+import { useNav, type NavItem } from "@/lib/nav";
+import { useT } from "@/lib/i18n";
 
 type Props = { active: string | null; onPick: (id: string) => void; onClose: () => void };
 
@@ -13,6 +13,8 @@ type Props = { active: string | null; onPick: (id: string) => void; onClose: () 
  * focus return come free). Day 1 and Day 2 are laid out as a gold timeline.
  */
 const SectionMenu = forwardRef<HTMLDialogElement, Props>(function SectionMenu({ active, onPick, onClose }, ref) {
+  const t = useT();
+  const NAV = useNav();
   const link = (it: NavItem, extra = "") => (
     <a
       href={`#${it.id}`}
@@ -45,26 +47,26 @@ const SectionMenu = forwardRef<HTMLDialogElement, Props>(function SectionMenu({ 
           <div className="flex items-center gap-3">
             <Seal className="size-14 drop-shadow-[0_2px_4px_rgba(74,30,20,0.25)]" sizes="56px" />
             <p id="menu-title" className="font-display text-[1.35rem] font-semibold text-maroon">
-              {COUPLE.displayNames}
+              {t.couple.names}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close menu"
+            aria-label={t.chrome.closeMenu}
             className="-mr-2 grid size-11 place-items-center rounded-full text-ink-soft transition-colors hover:bg-gold/10 hover:text-maroon"
           >
             <X className="size-6" strokeWidth={1.5} />
           </button>
         </div>
 
-        <nav aria-label="Sections" className="mt-6">
+        <nav aria-label={t.chrome.sections} className="mt-6">
           {link(NAV.start)}
 
           {NAV.days.map((d) => (
             <section key={d.day} aria-labelledby={`menu-day-${d.day}`} className="mt-6">
               <h2 id={`menu-day-${d.day}`} className="flex items-baseline gap-3">
-                <span className="label-caps text-maroon">Day {d.day}</span>
+                <span className="label-caps text-maroon">{d.label}</span>
                 <span className="font-display text-[1.1rem] italic text-gold-deep">{d.date}</span>
               </h2>
               <ol className="relative mt-2 ml-1.5 border-l border-gold/50 pl-6">

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n";
 import { motion } from "motion/react";
 import { MapPin, Navigation } from "lucide-react";
 import ArchFrame from "@/components/decorations/ArchFrame";
@@ -10,6 +11,7 @@ import { fadeUp, inView, stagger } from "@/lib/motion";
 
 /** Step 9: the venue, with the map framed in the site's arch. */
 export default function LocationSection() {
+  const t = useT();
   const embed = VENUE.embedQuery
     ? `https://maps.google.com/maps?q=${encodeURIComponent(VENUE.embedQuery)}&z=14&output=embed`
     : null;
@@ -30,25 +32,25 @@ export default function LocationSection() {
         viewport={inView}
       >
         <motion.p variants={fadeUp} className="label-caps text-gold-soft">
-          Where to find us
+          {t.location.kicker}
         </motion.p>
         <motion.h2 variants={fadeUp} id="venue-title" className="mt-2 font-display text-[clamp(2.6rem,11vw,3.6rem)] font-semibold leading-none text-champagne">
-          Venue
+          {t.location.heading}
         </motion.h2>
         <motion.div variants={fadeUp} className="mt-4">
           <Divider />
         </motion.div>
         <motion.p variants={fadeUp} className="mt-4 font-display text-[clamp(1.7rem,7vw,2.2rem)] font-semibold leading-tight text-champagne">
-          {VENUE.name}
+          {t.venue.name}
         </motion.p>
         <motion.p variants={fadeUp} className="mt-1 text-moon">
-          {VENUE.place}
+          {t.venue.place}
         </motion.p>
         <motion.p variants={fadeUp} className="mt-1 text-moon/70">
           {VENUE.address ?? (
             // TODO: placeholder until the family confirms the full address (lib/config.ts → VENUE.address)
             <span className="italic" data-placeholder="address">
-              Full address to be added
+              {t.location.addressPending}
             </span>
           )}
         </motion.p>
@@ -58,7 +60,7 @@ export default function LocationSection() {
             {embed ? (
               <iframe
                 src={embed}
-                title={`Map showing ${VENUE.name}, ${VENUE.place}`}
+                title={t.location.mapTitle}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="h-full w-full border-0 [filter:sepia(0.2)_saturate(0.9)]"
@@ -66,7 +68,7 @@ export default function LocationSection() {
             ) : (
               <div className="flex h-full flex-col items-center justify-end pb-[18%] text-gold-deep">
                 <MapPin className="size-10" aria-hidden />
-                <p className="mt-2 font-display text-xl text-ink">{VENUE.name}</p>
+                <p className="mt-2 font-display text-xl text-ink">{t.venue.name}</p>
               </div>
             )}
           </ArchFrame>
@@ -80,7 +82,7 @@ export default function LocationSection() {
             className="flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gold-soft px-5 py-3 font-sans font-medium text-night shadow-[0_8px_20px_-12px_rgba(0,0,0,0.9)] transition-colors hover:bg-champagne"
           >
             <MapPin className="size-4.5" aria-hidden />
-            Open in Google Maps
+            {t.location.openMaps}
           </a>
           <a
             href={VENUE.mapsUrl}
@@ -89,7 +91,7 @@ export default function LocationSection() {
             className="flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-gold-soft/80 bg-white/[0.04] px-5 py-3 font-sans font-medium text-champagne transition-colors hover:bg-white/10"
           >
             <Navigation className="size-4.5" aria-hidden />
-            Get Directions
+            {t.location.directions}
           </a>
         </motion.div>
       </motion.div>

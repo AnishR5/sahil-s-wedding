@@ -1,24 +1,14 @@
-import InvitationExperience from "@/components/invitation/InvitationExperience";
-import EngagementSection from "@/components/invitation/EngagementSection";
-import HaldiSection from "@/components/invitation/HaldiSection";
-import SangeetSection from "@/components/invitation/SangeetSection";
-import VarmalaSection from "@/components/invitation/VarmalaSection";
-import MayraSection from "@/components/invitation/MayraSection";
-import PhereSection from "@/components/invitation/PhereSection";
-import LocationSection from "@/components/invitation/LocationSection";
-import ClosingFooter from "@/components/invitation/ClosingFooter";
+import FullInvitation from "@/components/invitation/FullInvitation";
+import { LangProvider } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/site-meta";
 
+export const metadata = pageMetadata("en", "full");
+
+/** / : the full invitation in English */
 export default function Home() {
   return (
-    <InvitationExperience>
-      <EngagementSection eager />
-      <HaldiSection />
-      <SangeetSection />
-      <VarmalaSection />
-      <MayraSection />
-      <PhereSection />
-      <LocationSection />
-      <ClosingFooter />
-    </InvitationExperience>
+    <LangProvider lang="en" variant="full">
+      <FullInvitation />
+    </LangProvider>
   );
 }

@@ -76,6 +76,30 @@
     text-transform: uppercase;
     font-weight: 500;
   }
+  /* Hindi pages: Devanagari faces in front of each family (Latin and digits fall
+     through to the usual fonts). Devanagari has no capitals, and letter-spacing
+     breaks its joined letters, so the small caps labels get none. */
+  :lang(hi) {
+    --font-display: var(--font-deva-display), var(--font-cormorant), Georgia, serif;
+    --font-script: var(--font-deva-script), var(--font-cormorant), Georgia, serif;
+    --font-sans: var(--font-deva-sans), var(--font-jost), system-ui, sans-serif;
+    --font-caps: var(--font-deva-sans), var(--font-cinzel), serif;
+  }
+  :lang(hi) .label-caps {
+    letter-spacing: 0.02em;
+    font-size: 0.95rem;
+  }
+  :lang(hi) [class*="tracking-"] {
+    letter-spacing: 0.02em;
+  }
+  /* the script face (Pinyon) is small for its size; the Devanagari one is not */
+  :lang(hi) .font-script {
+    font-style: italic;
+    font-size-adjust: 0.42;
+  }
+  :lang(hi) .amp {
+    font-style: normal;
+  }
   .text-balance {
     text-wrap: balance;
   }

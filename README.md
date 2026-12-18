@@ -11,11 +11,31 @@ npm run build
 
 Tip: a link with a section hash skips the envelope, e.g. `/#engagement`, `/#venue`.
 
+## The four invitations
+
+| Route | Who gets it | Opens on |
+|---|---|---|
+| `/` | Guests invited to everything, in English | the envelope |
+| `/hi` | The same, in Hindi | the envelope |
+| `/varmala` | Guests invited to the Varmala only, in English | a closed scroll |
+| `/hi/varmala` | The same, in Hindi | a closed scroll |
+
+The Varmala-only invitation shows the invitation (with the muhurat), the Varmala page,
+the venue and the closing line, and its menu lists only those. Each route has its own
+page title and link preview.
+
+All wording lives in `lib/strings.ts` (English and Hindi side by side). The Hindi
+link previews can't be typeset by the preview renderer (it can't join Devanagari
+letters), so their lines are pre-rendered: after changing Hindi wording that a preview
+uses, run `python3 scripts/og-hindi.py` (macOS) and rebuild.
+
 ## Where things live
 
 | To change… | Edit |
 |---|---|
-| Names, dates, venue, address, maps link, year, music path | `lib/config.ts` |
+| Wording, in English and Hindi (names, dates, event titles and times, labels) | `lib/strings.ts` |
+| Page titles and link-preview descriptions per route | `lib/site-meta.ts` |
+| Maps link, address, year, music path | `lib/config.ts` |
 | Events (titles, times, order, optional dress code / sub-venue / note) | `lib/events.ts` |
 | Which artwork each section uses | `lib/assets.ts` |
 | Colours, fonts, motion rules | `app/globals.css`, `DESIGN.md` |
@@ -54,7 +74,7 @@ confirm you have the right to use each one, or replace it** (swap the path in `l
 | `01-seal-crest` | Reference crest (shows "HM") | **Not rendered.** |
 | `09-seal` | The couple's seal, supplied by the client: "SV" monogram, "SAHIL & VEDIKA" (groom first, as supplied) | Rendered on the envelope, menu, footer and share image. Cut round by `scripts/cut-seal.py` into `public/illustrations/09-seal.webp` and `art-src/9-seal-og.png`. |
 | `10-phere` | Third-party illustration supplied by the client (736px wide, so slightly soft on large screens). Sample wording and the artist's credits painted out, with the artist's permission. | Rendered. Needs clearance, ideally a full-resolution file from the artist. |
-| `11-card-floral` | The invitation card: a floral stationery design by a designer friend of the client, used with their permission (732px wide). Sample wording painted out and the card cut into top, repeating middle and bottom slices by `scripts/card-clean.py`, so it stretches to a phone screen. | Rendered. A larger file from the designer would make it sharper. |
+| `12-card-monogram` | The invitation card, from the client's own mockup (705px wide): wording and scroll cue painted out by `scripts/card2-clean.py`; keeps the floral border, gold corner filigree and the S V monogram with its peacock and procession. | Rendered. |
 | `02-card-reference` | Invitation template sample (sample names baked in) | **Not rendered.** The card is rebuilt in SVG/CSS. |
 | `03-engagement` | Third-party illustration | Rendered. Needs clearance. |
 | `04-haldi` | Third-party illustration (right edge cropped in the original) | Rendered. Needs clearance. |

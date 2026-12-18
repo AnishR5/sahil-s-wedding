@@ -1,6 +1,7 @@
 "use client";
 
-import { NAV, type NavItem } from "@/lib/nav";
+import { useNav, type NavItem } from "@/lib/nav";
+import { useT } from "@/lib/i18n";
 
 type Props = { active: string | null; onPick: (id: string) => void };
 
@@ -9,6 +10,8 @@ type Props = { active: string | null; onPick: (id: string) => void };
  * day. Hover or focus a diamond to see its name.
  */
 export default function TimelineRail({ active, onPick }: Props) {
+  const t = useT();
+  const NAV = useNav();
   const dot = (it: NavItem) => (
     <li key={it.id}>
       <a
@@ -39,13 +42,13 @@ export default function TimelineRail({ active, onPick }: Props) {
 
   return (
     <nav
-      aria-label="Timeline"
+      aria-label={t.chrome.timeline}
       className="fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-center rounded-full bg-paper/90 py-2 shadow-[0_6px_24px_-12px_rgba(74,46,42,0.5)] ring-1 ring-gold/30 lg:flex"
     >
       <ol>{dot(NAV.start)}</ol>
       {NAV.days.map((d) => (
         <div key={d.day} className="flex flex-col items-center">
-          <span className="label-caps mt-1 text-[0.62rem] tracking-[0.14em] text-maroon">Day {d.day}</span>
+          <span className="label-caps mt-1 text-[0.62rem] tracking-[0.14em] text-maroon">{d.label}</span>
           <ol>{d.items.map(dot)}</ol>
         </div>
       ))}

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 import { MUSIC_SRC } from "@/lib/config";
+import { useT } from "@/lib/i18n";
 
 /**
  * Background music, off until the guest turns it on. Checks the file exists first and
@@ -10,6 +11,7 @@ import { MUSIC_SRC } from "@/lib/config";
  * Pauses when the tab is hidden.
  */
 export default function MusicToggle({ className = "" }: { className?: string }) {
+  const t = useT();
   const audio = useRef<HTMLAudioElement>(null);
   const [available, setAvailable] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -65,7 +67,7 @@ export default function MusicToggle({ className = "" }: { className?: string }) 
         type="button"
         onClick={toggle}
         aria-pressed={playing}
-        aria-label={playing ? "Pause music" : "Play music"}
+        aria-label={playing ? t.chrome.pause : t.chrome.play}
         className={className}
       >
         <Icon className="size-5" strokeWidth={1.6} />
