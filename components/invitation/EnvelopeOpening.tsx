@@ -112,7 +112,9 @@ const EnvelopeOpening = forwardRef<EnvelopeHandle, { className?: string }>(funct
       animate("[data-env-part]", { opacity: 0, y: 60 }, { duration: 0.6, ease: EASE });
       if (card && target) {
         const r = card.getBoundingClientRect();
-        const scale = Math.max(target.width / r.width, target.height / r.height);
+        // match the page card's height (on a phone the page uses a wider version of
+        // the card, which the envelope fades to reveal)
+        const scale = target.height / r.height;
         const dx = target.left + target.width / 2 - (r.left + r.width / 2);
         const dy = target.top + target.height / 2 - (r.top + r.height / 2);
         await animate("[data-card-move]", { x: dx, y: dy, scale }, { duration: 0.75, ease: [0.65, 0, 0.35, 1] });
