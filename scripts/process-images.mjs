@@ -24,7 +24,7 @@ const jobs = [
   // couple's chosen Varmala art; screenshot magnifier button painted out (mirrored patch)
   { src: "art-src/8-varmala-clean.png", out: "08-varmala", ambient: true },
   // client's Phere reference: sample wording and the garlands painted out (scripts/phere-clean.py)
-  { src: "art-src/10-phere-base.png", out: "10-phere-night", ambient: true },
+  { src: "art-src/10-phere-sunset.png", out: "10-phere-sunset", ambient: true }, // scripts/phere-sunset.py
 ];
 
 await mkdir(OUT, { recursive: true });

@@ -36,16 +36,16 @@ const en: Dict = {
   day: (n) => `Day ${n}`,
   events: {
     engagement: { title: "Engagement Ceremony", menu: "Engagement", time: "11:00 AM" },
-    haldi: { title: "Haldi", menu: "Haldi", time: "4:00 PM" },
-    sangeet: { title: "Sangeet & After Party", menu: "Sangeet", time: "8:00 PM" },
-    varmala: { title: "Varmala", menu: "Varmala", time: "12:38 PM", timeLabel: "Muhurat" },
+    haldi: { title: "Dior Haldi", menu: "Dior Haldi", time: "4:00 PM" },
+    sangeet: { title: "Glitz & Glam", menu: "Glitz & Glam", time: "8:00 PM" },
+    varmala: { title: "Shubh Arambh", menu: "Shubh Arambh", time: "12:38 PM", timeLabel: "Muhurat" },
     mayra: { title: "Mayra", menu: "Mayra", time: "3:00 PM" },
-    phere: { title: "Phere", menu: "Phere", time: "6:00 PM" },
+    phere: { title: "Twirls of Togetherness", menu: "Twirls of Togetherness", time: "6:00 PM" },
   },
   landing: {
     invited: "You are invited",
     celebrate: "to celebrate Vedika & Sahil",
-    celebrateVarmala: "to the Varmala of Vedika & Sahil",
+    celebrateVarmala: "to the Shubh Arambh of Vedika & Sahil",
     open: "Open invitation",
     tapEnvelope: "or tap the envelope",
     tapScroll: "or tap the scroll",
@@ -53,7 +53,7 @@ const en: Dict = {
   card: {
     families: "Together with their families",
     request: "request the pleasure of your company at the celebrations of their wedding",
-    requestVarmala: "request the pleasure of your company at their Varmala ceremony",
+    requestVarmala: "request the pleasure of your company at their Shubh Arambh",
     scroll: "Scroll",
   },
   location: {
@@ -85,16 +85,16 @@ const hi: Dict = {
   day: (n) => (n === 1 ? "प्रथम दिवस" : "द्वितीय दिवस"),
   events: {
     engagement: { title: "सगाई समारोह", menu: "सगाई", time: "सुबह 11:00 बजे" },
-    haldi: { title: "हल्दी", menu: "हल्दी", time: "शाम 4:00 बजे" },
-    sangeet: { title: "संगीत एवं आफ़्टर पार्टी", menu: "संगीत", time: "रात 8:00 बजे" },
-    varmala: { title: "वरमाला", menu: "वरमाला", time: "दोपहर 12:38 बजे", timeLabel: "शुभ मुहूर्त" },
+    haldi: { title: "डियोर हल्दी", menu: "डियोर हल्दी", time: "शाम 4:00 बजे" },
+    sangeet: { title: "ग्लिट्ज़ एंड ग्लैम", menu: "ग्लिट्ज़ एंड ग्लैम", time: "रात 8:00 बजे" },
+    varmala: { title: "शुभ आरंभ", menu: "शुभ आरंभ", time: "दोपहर 12:38 बजे", timeLabel: "शुभ मुहूर्त" },
     mayra: { title: "मायरा", menu: "मायरा", time: "दोपहर 3:00 बजे" },
-    phere: { title: "फेरे", menu: "फेरे", time: "शाम 6:00 बजे" },
+    phere: { title: "ट्वर्ल्स ऑफ़ टुगेदरनेस", menu: "ट्वर्ल्स ऑफ़ टुगेदरनेस", time: "शाम 6:00 बजे" },
   },
   landing: {
     invited: "सादर आमंत्रण",
     celebrate: "वेदिका संग साहिल के शुभ विवाह में",
-    celebrateVarmala: "वेदिका संग साहिल की वरमाला में",
+    celebrateVarmala: "वेदिका संग साहिल के शुभ आरंभ में",
     open: "निमंत्रण खोलें",
     tapEnvelope: "या लिफ़ाफ़े पर टैप करें",
     tapScroll: "या पत्र पर टैप करें",
@@ -102,7 +102,7 @@ const hi: Dict = {
   card: {
     families: "परिवारजनों सहित",
     request: "अपने शुभ विवाह के मंगल उत्सवों में आपकी गरिमामयी उपस्थिति के अभिलाषी हैं",
-    requestVarmala: "अपनी वरमाला के शुभ अवसर पर आपकी गरिमामयी उपस्थिति के अभिलाषी हैं",
+    requestVarmala: "अपने शुभ आरंभ के मंगल अवसर पर आपकी गरिमामयी उपस्थिति के अभिलाषी हैं",
     scroll: "आगे देखें",
   },
   location: {

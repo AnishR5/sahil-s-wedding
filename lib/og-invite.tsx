@@ -23,7 +23,7 @@ function words(lang: Lang, variant: Variant) {
   return {
     label: lang === "en" ? t.landing.invited.toUpperCase() : t.landing.invited,
     // the line above the names (the Hindi previews are drawn from scripts/og-hindi.py)
-    script: varmala ? "to the Varmala of" : "to celebrate",
+    script: varmala ? "to the Shubh Arambh of" : "to celebrate",
     names: t.couple.names,
     date: varmala ? `${withYear(t.dates.day2)} · ${t.events.varmala.time}` : withYear(t.dates.range),
     venue: `${t.venue.name} · ${t.venue.place}`,

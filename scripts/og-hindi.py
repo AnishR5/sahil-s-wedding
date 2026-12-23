@@ -22,7 +22,7 @@ LINES = {
     "label": ("sans", 30, GOLD, "सादर आमंत्रण"),
     "names": ("display", 84, CHAMPAGNE, "वेदिका संग साहिल"),
     "after-full": ("script", 42, GOLD, "के शुभ विवाह में"),
-    "after-varmala": ("script", 42, GOLD, "की वरमाला में"),
+    "after-varmala": ("script", 42, GOLD, "के शुभ आरंभ में"),
     "date-full": ("display", 46, MOON, "26 एवं 27 जनवरी"),
     "date-varmala": ("display", 42, MOON, "27 जनवरी · दोपहर 12:38 बजे"),
     "venue": ("sans", 26, MOON, "The Silk Routee Resort and Spa · मंचर, पुणे"),

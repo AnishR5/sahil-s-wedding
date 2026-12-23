@@ -48,7 +48,7 @@ export const events: WeddingEvent[] = [
   },
   {
     id: "haldi",
-    title: "Haldi",
+    title: "Dior Haldi",
     day: 1,
     date: DATES.day1,
     time: "4:00 PM",
@@ -61,7 +61,7 @@ export const events: WeddingEvent[] = [
   },
   {
     id: "sangeet",
-    title: "Sangeet & After Party",
+    title: "Glitz & Glam",
     day: 1,
     date: DATES.day1,
     time: "8:00 PM",
@@ -74,7 +74,7 @@ export const events: WeddingEvent[] = [
   },
   {
     id: "varmala",
-    title: "Varmala",
+    title: "Shubh Arambh",
     day: 2,
     date: DATES.day2,
     time: "12:38 PM",
@@ -101,16 +101,16 @@ export const events: WeddingEvent[] = [
   },
   {
     id: "phere",
-    title: "Phere",
+    title: "Twirls of Togetherness",
     day: 2,
     date: DATES.day2,
     time: "6:00 PM",
     venue: VENUE.full,
     art: "10-phere",
-    // open night sky between the garlands and the mandap's dome
+    // open sunset sky between the garlands and the mandap's dome
     textBox: { top: 21, left: 15, width: 70, height: 29 },
     tone: "ivory",
-    palette: { wash: "#1B2740", accent: "#E9C98A" },
+    palette: { wash: "#5A1E36", accent: "#F4C97A" },
   },
 ];
 

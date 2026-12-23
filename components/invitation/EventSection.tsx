@@ -61,11 +61,7 @@ export function EventText({ event, className = "", style }: { event: WeddingEven
       >
         <time className="[font-variant-numeric:lining-nums]">{words.time}</time>
       </motion.p>
-      <motion.p variants={fadeUp} className={`mt-[2.6cqw] max-w-[26ch] font-sans ${body}`} style={{ fontSize: "clamp(1rem, 4.1cqw, 1.15rem)", lineHeight: 1.45 }}>
-        {t.venue.name}
-        <br />
-        {t.venue.place}
-      </motion.p>
+      {/* every event is at the same resort: the card and the Venue page name it, so the event pages don't repeat it */}
       {optional.map((line) => (
         <motion.p key={line} variants={fadeUp} className={`mt-1 font-sans ${body}`} style={{ fontSize: "clamp(1rem, 4cqw, 1.1rem)" }}>
           {line}

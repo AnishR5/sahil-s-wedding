@@ -103,11 +103,12 @@ export const ART = {
     // the client's chosen reference: sample wording and the four garlands painted out
     // (scripts/phere-clean.py); the garlands come back as swaying layers. The artist's
     // credits are painted out too, with their permission.
-    src: "/illustrations/10-phere-night.webp",
-    ambient: "/illustrations/10-phere-night-ambient.webp",
+    // night sky repainted as a radiant sunset by scripts/phere-sunset.py
+    src: "/illustrations/10-phere-sunset.webp",
+    ambient: "/illustrations/10-phere-sunset-ambient.webp",
     width: 736,
     height: 1308,
-    alt: "A starry night sky over a garden: a domed mandap covered in cream and pink flowers stands on a pink platform, where a bride in red and a groom in white and red hold hands beside the sacred fire. Peonies, roses and lilies line a lawn path, and rose garlands hang from above.",
+    alt: "A radiant sunset over a garden, streaks of gold, orange and crimson fanning out from behind the mandap into a deep indigo sky: a domed mandap covered in cream and pink flowers stands on a pink platform, where a bride in red and a groom in white and red hold hands beside the sacred fire. Peonies, roses and lilies line a lawn path, and rose garlands hang from above.",
     needsClearance: true,
     layers: {
       garlandL1: { src: "/illustrations/layers/10-garland-l1.webp", left: 0, top: 6.88, width: 10.87, height: 19.88 },
