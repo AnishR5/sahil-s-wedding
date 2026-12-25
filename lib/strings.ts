@@ -22,7 +22,7 @@ export type Dict = {
   venue: { name: string; place: string };
   day: (n: 1 | 2) => string;
   events: Record<EventId, EventWords>;
-  landing: { invited: string; celebrate: string; celebrateVarmala: string; open: string; tapEnvelope: string; tapScroll: string };
+  landing: { invited: string; celebrate: string; celebrateVarmala: string; open: string; tapEnvelope: string; tapScroll: string; tapGarlands: string };
   card: { families: string; request: string; requestVarmala: string; scroll: string };
   location: { kicker: string; heading: string; addressPending: string; openMaps: string; directions: string; mapTitle: string };
   closing: { line: string };
@@ -49,6 +49,7 @@ const en: Dict = {
     open: "Open invitation",
     tapEnvelope: "or tap the envelope",
     tapScroll: "or tap the scroll",
+    tapGarlands: "or tap the garlands",
   },
   card: {
     families: "Together with their families",
@@ -98,6 +99,7 @@ const hi: Dict = {
     open: "निमंत्रण खोलें",
     tapEnvelope: "या लिफ़ाफ़े पर टैप करें",
     tapScroll: "या पत्र पर टैप करें",
+    tapGarlands: "या मालाओं पर टैप करें",
   },
   card: {
     families: "परिवारजनों सहित",

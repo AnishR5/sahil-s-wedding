@@ -7,11 +7,11 @@ import { WEDDING_YEAR } from "@/lib/config";
 import { useT, useVariant } from "@/lib/i18n";
 import { fadeUp, inView, stagger } from "@/lib/motion";
 
-export default function ClosingFooter() {
+export default function ClosingFooter({ tone = "night" }: { tone?: "night" | "silk" }) {
   const t = useT();
   const varmala = useVariant() === "varmala";
   return (
-    <footer className="night relative border-t border-gold/30 px-6 pb-[max(3rem,env(safe-area-inset-bottom))] pt-12">
+    <footer className={`${tone} relative border-t border-gold/30 px-6 pb-[max(3rem,env(safe-area-inset-bottom))] pt-12`}>
       <motion.div className="mx-auto flex max-w-md flex-col items-center text-center" variants={stagger(0.1)} initial="hidden" whileInView="show" viewport={inView}>
         <motion.div variants={fadeUp}>
           <Seal className="h-auto w-24 drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)]" sizes="96px" labelled />

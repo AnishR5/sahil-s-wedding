@@ -13,7 +13,8 @@ export type Nav = {
 
 /** The menu for one invitation: the full one lists every event, the Varmala one just that. */
 export function buildNav(t: Dict, variant: Variant): Nav {
-  const shown = variant === "varmala" ? events.filter((e) => e.id === "varmala") : events;
+  // the Varmala-only invitation carries its one event on the invitation itself
+  const shown = variant === "varmala" ? [] : events;
   const days = ([1, 2] as const)
     .map((day) => ({
       day,

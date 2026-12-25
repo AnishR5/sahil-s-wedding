@@ -10,16 +10,16 @@ import { VENUE } from "@/lib/config";
 import { fadeUp, inView, stagger } from "@/lib/motion";
 
 /** Step 9: the venue, with the map framed in the site's arch. */
-export default function LocationSection() {
+export default function LocationSection({ tone = "night" }: { tone?: "night" | "silk" }) {
   const t = useT();
   const embed = VENUE.embedQuery
     ? `https://maps.google.com/maps?q=${encodeURIComponent(VENUE.embedQuery)}&z=14&output=embed`
     : null;
 
   return (
-    <section id="venue" aria-labelledby="venue-title" className="night relative overflow-hidden px-6 pb-16 pt-20 md:pt-24">
+    <section id="venue" aria-labelledby="venue-title" className={`${tone} relative overflow-hidden px-6 pb-16 pt-20 md:pt-24`}>
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,transparent_30%,rgba(0,0,0,0.25)_100%)]" />
+        {tone === "night" && <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,transparent_30%,rgba(0,0,0,0.25)_100%)]" />}
         <Vine className="absolute -left-4 bottom-0 hidden h-[70%] w-32 opacity-25 md:block" density={0.8} />
         <Vine className="absolute -right-4 bottom-0 hidden h-[70%] w-32 opacity-25 md:block" density={0.8} mirror />
       </div>

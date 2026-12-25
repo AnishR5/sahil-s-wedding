@@ -17,12 +17,16 @@ Tip: a link with a section hash skips the envelope, e.g. `/#engagement`, `/#venu
 |---|---|---|
 | `/` | Guests invited to everything, in English | the envelope |
 | `/hi` | The same, in Hindi | the envelope |
-| `/varmala` | Guests invited to the Varmala only, in English | a closed scroll |
-| `/hi/varmala` | The same, in Hindi | a closed scroll |
+| `/varmala` | Guests invited to the Shubh Arambh (Varmala) only, in English | two 3D garlands |
+| `/hi/varmala` | The same, in Hindi | two 3D garlands |
 
-The Varmala-only invitation shows the invitation (with the muhurat), the Varmala page,
-the venue and the closing line, and its menu lists only those. Each route has its own
-page title and link preview.
+The Shubh Arambh (Varmala-only) invitation has its own look, ivory silk instead of the
+main invite's maroon: two garlands, marigold and rose with jasmine, float in real 3D
+(three.js, built in code in `components/varmala/`, loaded on these routes only). Opening
+it joins them into one wreath framing the names; the date, muhurat and venue sit
+beneath, then the venue page and the closing line. Without WebGL a drawn gold oval
+stands in for the wreath. Each route has its own page title and link preview.
+(`ScrollInvitation.tsx`, the earlier scroll design, is no longer used.)
 
 All wording lives in `lib/strings.ts` (English and Hindi side by side). The Hindi
 link previews can't be typeset by the preview renderer (it can't join Devanagari
@@ -48,9 +52,10 @@ Placeholders still open (each marked `TODO`):
 - `VENUE.address` is `null`, so the Venue page shows "Full address to be added".
 - The venue is The Silk Routee Resort and Spa, Manchar. The map embed uses the resort's
   coordinates from the client's Google Maps link, so the pin lands on it exactly.
-- `MUSIC_SRC` points to `public/audio/theme.mp3`, which does not exist yet. Until it
-  does, the music button stays hidden. Add an mp3 there and it appears (music is off
-  until the guest taps it).
+- Music: `public/audio/theme.mp3` is the client's chosen song, "Mangal Rang", trimmed
+  to start at 0:48 of the original. It plays on the full invitations only, off until
+  the guest taps the music button. Check the song's licence before the site goes out
+  widely: it is a commercial recording.
 - `SITE.url` is the live address, https://sahil-vedika-invitation.vercel.app (Vercel).
   Link previews (WhatsApp, iMessage) use it to find the share image; change it if the
   site moves to its own domain.

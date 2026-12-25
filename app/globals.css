@@ -69,6 +69,22 @@
     background-blend-mode: normal, overlay;
     color: var(--color-moon);
   }
+  /* ivory silk, for the Shubh Arambh (Varmala-only) invitation: warm light from above,
+     the same paper grain, and the night palette's roles remapped to ink, maroon and
+     gold so shared sections (venue, closing) read correctly on it */
+  .silk {
+    --color-champagne: var(--color-maroon);
+    --color-moon: var(--color-ink);
+    --color-gold-soft: var(--color-gold);
+    --color-night: var(--color-ivory);
+    background-color: #fbf4e8;
+    background-image:
+      radial-gradient(ellipse 110% 70% at 50% 30%, #fffaf1 0%, #f8efe0 55%, #f1e3cc 100%),
+      url("/textures/paper-grain.webp");
+    background-size: auto, 180px 180px;
+    background-blend-mode: normal, multiply;
+    color: var(--color-ink);
+  }
   .label-caps {
     font-family: var(--font-sans);
     font-size: 0.8125rem;

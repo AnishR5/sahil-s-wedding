@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Menu } from "lucide-react";
 import { navOrder, useNav } from "@/lib/nav";
-import { useT } from "@/lib/i18n";
+import { useT, useVariant } from "@/lib/i18n";
 import { goToSection, useActiveSection } from "@/lib/useActiveSection";
 import MusicToggle from "./MusicToggle";
 import SectionMenu from "./SectionMenu";
@@ -18,6 +18,8 @@ export default function SiteChrome() {
   const menu = useRef<HTMLDialogElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const t = useT();
+  // the music (Mangal Rang) plays on the full invitations only
+  const music = useVariant() === "full";
   const nav = useNav();
   const active = useActiveSection(navOrder(nav).map((n) => n.id));
 
@@ -63,7 +65,7 @@ export default function SiteChrome() {
         >
           <Menu className="size-5" strokeWidth={1.6} />
         </button>
-        <MusicToggle className={ROUND} />
+        {music && <MusicToggle className={ROUND} />}
       </motion.div>
 
       <TimelineRail active={active} onPick={goToSection} />
