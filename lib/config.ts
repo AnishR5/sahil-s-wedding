@@ -60,7 +60,8 @@ export const SITE = {
 /**
  * Background music for the full invitations (/ and /hi): the client's chosen song,
  * "Mangal Rang", from 0:48 of the original, with a short fade in and out, 128 kbps.
- * Off until the guest taps the music button; it loops. Not used on the Varmala-only
+ * It starts (fading in) when the guest taps Open invitation, loops, and the music
+ * button pauses it. Not used on the Varmala-only
  * invitation. The site works without the file: the button hides itself.
  */
 export const MUSIC_SRC = "/audio/theme.mp3";

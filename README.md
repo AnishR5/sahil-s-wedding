@@ -53,8 +53,8 @@ Placeholders still open (each marked `TODO`):
 - The venue is The Silk Routee Resort and Spa, Manchar. The map embed uses the resort's
   coordinates from the client's Google Maps link, so the pin lands on it exactly.
 - Music: `public/audio/theme.mp3` is the client's chosen song, "Mangal Rang", trimmed
-  to start at 0:48 of the original. It plays on the full invitations only, off until
-  the guest taps the music button. Check the song's licence before the site goes out
+  to start at 0:48 of the original. On the full invitations only, it starts when the
+  guest taps Open invitation (fading in) and the music button pauses it. Check the song's licence before the site goes out
   widely: it is a commercial recording.
 - `SITE.url` is the live address, https://sahil-vedika-invitation.vercel.app (Vercel).
   Link previews (WhatsApp, iMessage) use it to find the share image; change it if the

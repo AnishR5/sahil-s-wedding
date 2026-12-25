@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { startMusic } from "@/lib/music";
 import { MotionConfig } from "motion/react";
 import EnvelopeLanding from "./EnvelopeLanding";
 import InvitationCard from "./InvitationCard";
@@ -35,7 +36,16 @@ export default function InvitationExperience({ children }: { children: React.Rea
 
   return (
     <MotionConfig reducedMotion="user">
-      {stage !== "open" && <EnvelopeLanding onOpening={() => setStage("opening")} onOpened={() => setStage("open")} />}
+      {stage !== "open" && (
+        <EnvelopeLanding
+          onOpening={() => {
+            // still inside the guest's tap, so the browser allows the song to start
+            startMusic();
+            setStage("opening");
+          }}
+          onOpened={() => setStage("open")}
+        />
+      )}
       {stage === "open" && <SiteChrome />}
       <main inert={stage !== "open"}>
         <InvitationCard revealed={stage !== "sealed"} />
